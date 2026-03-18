@@ -1,0 +1,14 @@
+# DSA Search Engine — Full Stack Project
+# Backend: Node.js + Express + Socket.io | Frontend: React + Vite + Tailwind CSS
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Env secrets
+.env

@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f8f9ff;
+    --surface: #ffffff;
+    --border: rgba(0, 0, 0, 0.08);
+    --text: #0f0f1a;
+    --muted: #6b7280;
+  }
+  .dark {
+    --bg: #06060f;
+    --surface: #0f0f1f;
+    --border: rgba(255, 255, 255, 0.06);
+    --text: #f1f1f9;
+    --muted: #9ca3af;
+  }
+  * { @apply border-border; }
+  body {
+    @apply font-sans antialiased;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(105,82,245,0.3); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(105,82,245,0.6); }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .glass-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .dark .glass-light {
+    background: rgba(15, 15, 31, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #6952f5, #a78bfa, #60a5fa);
+  }
+  .btn-primary {
+    @apply relative overflow-hidden rounded-xl px-6 py-2.5 text-sm font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #6952f5, #8b5cf6);
+    box-shadow: 0 0 20px rgba(105, 82, 245, 0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(105, 82, 245, 0.5);
+    transform: translateY(-1px);
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-glow;
+  }
+  .tag-pill {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors duration-150 cursor-pointer;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-gray-200 dark:bg-gray-800;
+  }
+  .skeleton::after {
+    @apply absolute inset-0;
+    content: '';
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@layer utilities {
+  .border-border { border-color: var(--border); }
+  .text-muted { color: var(--muted); }
+  .bg-surface { background: var(--surface); }
+}
