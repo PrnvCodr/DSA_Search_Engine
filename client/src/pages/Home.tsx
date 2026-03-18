@@ -15,7 +15,7 @@ import { exportToCsv } from '../utils';
 import type { FilterOptions } from '../types';
 import { IconDownload, IconTrendingUp, IconSparkles } from '@tabler/icons-react';
 
-const API = 'http://localhost:5000/api';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api';
 
 export default function Home() {
   const [showBookmarks, setShowBookmarks] = useState(false);
