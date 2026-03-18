@@ -58,7 +58,7 @@ export function Header({ bookmarkCount = 0, onShowBookmarks }: HeaderProps) {
               )}
             </button>
           )}
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/PrnvCodr/DSA_Search_Engine" target="_blank" rel="noopener noreferrer"
             className="p-2 rounded-xl border border-border text-muted hover:text-[var(--text)] hover:border-brand-500/40 transition-all">
             <IconBrandGithub size={17} />
           </a>
