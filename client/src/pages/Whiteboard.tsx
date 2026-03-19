@@ -231,13 +231,14 @@ export default function Whiteboard() {
     saveToHistory();
   };
 
-  const commitText = () => {
-    if (!textPos || !textInput.trim()) { setTextPos(null); return; }
+  const commitText = useCallback(() => {
+    if (!textPos || !textInput.trim()) { setTextPos(null); setTextInput(''); return; }
     const ctx = getCtx()!;
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = color;
     const fontSize = strokeWidth * 5 + 10;
     ctx.font = `${fontSize}px Inter, sans-serif`;
+    // Draw at y = textPos.y (baseline), which matches the input positioned at top: textPos.y - 20
     ctx.fillText(textInput, textPos.x, textPos.y);
     const event: WhiteboardDrawEvent = {
       type: 'text', x: textPos.x, y: textPos.y, text: textInput, color, fontSize,
@@ -245,7 +246,7 @@ export default function Whiteboard() {
     collab.emitDraw(event);
     setTextPos(null); setTextInput('');
     saveToHistory();
-  };
+  }, [textPos, textInput, color, strokeWidth, collab, saveToHistory]);
 
   const clearCanvas = () => {
     const canvas = canvasRef.current; if (!canvas) return;
@@ -383,15 +384,27 @@ export default function Whiteboard() {
             </div>
           ))}
 
-          {/* Text input */}
+          {/* Text input overlay — positioned so canvas baseline (textPos.y) aligns with the visible text */}
           {textPos && (
-            <div className="absolute" style={{ left: textPos.x, top: textPos.y - 20 }}>
-              <input autoFocus value={textInput} onChange={e => setTextInput(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Enter') commitText(); if (e.key === 'Escape') setTextPos(null); }}
-                onBlur={commitText}
+            <div className="absolute" style={{ left: textPos.x, top: textPos.y - (strokeWidth * 5 + 10) - 4 }}>
+              <input
+                autoFocus
+                value={textInput}
+                onChange={e => setTextInput(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter') { e.preventDefault(); commitText(); }
+                  if (e.key === 'Escape') { setTextPos(null); setTextInput(''); }
+                }}
                 className="bg-transparent outline-none border-b border-dashed border-brand-400"
-                style={{ fontSize: strokeWidth * 5 + 10, color, caretColor: color, minWidth: '100px' }}
-                placeholder="Type..." />
+                style={{
+                  fontSize: strokeWidth * 5 + 10,
+                  color,
+                  caretColor: color,
+                  minWidth: '120px',
+                  width: `${Math.max(120, textInput.length * (strokeWidth * 3 + 6))}px`,
+                }}
+                placeholder="Type & press Enter"
+              />
             </div>
           )}
 
