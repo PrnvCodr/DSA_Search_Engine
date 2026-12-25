@@ -22,18 +22,19 @@ A full-stack, AI-powered search engine for Data Structures & Algorithms problems
 
 ```bash
 cd server
-npm install
-# Generate the data set (fetches from LeetCode & Codeforces)
-npm run seed
-# Start the API server on port 5000
+npm ci
 npm start
 ```
 
+The server starts on port 5000 and loads the bundled dataset from `server/data/problems.json`. Check that the API is running at `http://localhost:5000/api/health`. To refresh the dataset from LeetCode and Codeforces, run `npm run seed` in `server` and restart the API.
+
 ### 2. Frontend Setup
+
+In a second terminal, from the repository root:
 
 ```bash
 cd client
-npm install
+npm ci
 # Start the Vite dev server on port 5173
 npm run dev
 ```
